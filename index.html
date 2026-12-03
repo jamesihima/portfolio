@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>James Ihima — Exhibition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, confident, gallery-quiet — a walk through a show, guided by James himself.
+   IDEA: an exhibition hall; each client is a room hung with the real work, in that brand's own colour.
+   PICTURE: the cartoon James walking the hall, stopping and reacting at every wall.
+   COLOUR and TYPE: lobby #E5E7EB, walls #D9D9D9, ink #212121, real brand colours; Figtree (Diana Lu's GT Haptik feel) + Inter.
+   LAYOUT: vertical scroll drives a sideways hall; pinned menu card top-right; tracks bar along the bottom. */
+:root{color-scheme:light;--lobby:#E5E7EB;--grey:#989593;--panel:#D9D9D9;--ink:#212121;--paper:#F6F6F4;
+--treepz:#FFC044;--cms:#00A859;--tlt:#FF7300;--crowdb:#0E2A9E;--nurvimo:#2D8BFF;
+--guyH:clamp(170px,34vh,330px);--bar:44px;--gut:max(23vw,calc(var(--guyH)*.75 + 5vw))}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--lobby);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:Figtree,Inter,system-ui,sans-serif;letter-spacing:-.02em}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#scroller{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden}
+.track{display:flex;height:calc(100% - var(--bar));will-change:transform}
+.room{flex:none;height:100%;position:relative}
+
+/* LOBBY */
+.hero{width:100vw;background:var(--lobby);padding:clamp(22px,5vh,56px) 5vw 0}
+.hero h1{margin:0;font-size:clamp(60px,12.5vw,210px);font-weight:500;line-height:1;letter-spacing:-.045em;max-width:calc(100vw - 10vw - 320px)}
+.hero .intro{position:absolute;left:5vw;top:calc(clamp(22px,5vh,56px) + clamp(60px,12.5vw,210px)*1.08);max-width:30ch;font-size:clamp(16px,1.45vw,21px);line-height:1.4;color:#6b6d72}
+.glyphs{position:absolute;right:5vw;bottom:clamp(36px,7vh,80px);display:flex;gap:clamp(6px,.8vw,14px);align-items:flex-end}
+.gl{width:clamp(44px,7vw,120px);height:clamp(110px,26vh,260px);border-radius:clamp(16px,2.5vw,44px) clamp(16px,2.5vw,44px) 6px 6px;position:relative;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.gl::after{content:"";position:absolute;left:50%;top:28%;width:48%;aspect-ratio:1;border-radius:50%;background:var(--lobby);transform:translateX(-50%)}
+.gl:nth-child(2){height:calc(clamp(110px,26vh,260px)*.78)}.gl:nth-child(3){height:calc(clamp(110px,26vh,260px)*1.08)}.gl:nth-child(4){height:calc(clamp(110px,26vh,260px)*.66)}.gl:nth-child(5){height:calc(clamp(110px,26vh,260px)*.9)}
+.gl:hover{transform:translateY(-14px)}
+.thisway{position:absolute;right:5vw;top:46%;display:flex;gap:22px;align-items:center;font:500 clamp(30px,3.4vw,54px)/1.05 Figtree,sans-serif;letter-spacing:-.02em;background:none;border:0;padding:8px;text-align:left}
+.thisway i{font-style:normal;display:inline-block;animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(10px)}}
+
+/* WALLS */
+.wall{background:var(--panel);padding:clamp(20px,5vh,56px) 8vw 0 var(--gut);display:flex;gap:clamp(28px,3.5vw,60px);align-items:center}
+.wall+.wall{border-left:1px dashed #bdbbb9}
+.intro-col,.notes{flex:none;width:clamp(290px,24vw,380px);align-self:center}
+.tag{display:inline-flex;gap:10px;padding:6px 13px;font:600 13px/1.2 Figtree,sans-serif;color:var(--fg,#fff);background:var(--c);border-radius:999px}
+.tag b{opacity:.7;font-weight:600}
+.intro-col h2{margin:14px 0 8px;font-size:clamp(26px,2.5vw,40px);line-height:1.08;font-weight:600}
+.intro-col p{margin:0;color:#4a4b4f;font-size:clamp(15px,1.1vw,17px)}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pills span{border:1px solid #8d8b89;border-radius:999px;padding:3px 11px;font-size:12px;color:#55565a}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:16px 0 0;font-size:13.5px;padding-top:12px;border-top:1px solid #bdbbb9}
+.meta dt{color:#77787c}.meta dd{margin:0;font-weight:600}
+.brief{margin-top:12px!important;font-size:15px!important;color:var(--ink)!important}
+.hang{flex:none;display:flex;gap:clamp(22px,2.6vw,48px);align-items:center}
+.print{margin:0;flex:none;display:flex;flex-direction:column;gap:8px;background:none;border:0;padding:0;text-align:left;cursor:zoom-in}
+.print img{display:block;height:var(--h);width:auto;max-width:none;background:#fff;padding:clamp(6px,.7vw,12px);box-shadow:0 1px 0 #b0aeac,0 22px 30px -20px rgba(0,0,0,.5);transition:transform .35s}
+.print:hover img{transform:translateY(-6px)}
+.print.wide img{height:auto;width:var(--w)}
+.print span{font-size:12.5px;color:#66676b}
+.notes{background:var(--paper);padding:clamp(16px,1.6vw,24px);box-shadow:0 12px 24px -16px rgba(0,0,0,.35);max-height:calc(100% - 40px);overflow:auto}
+.notes h3{margin:0 0 6px;font-size:15px;font-weight:600;color:var(--k,var(--c))}
+.notes ol{margin:0 0 14px;padding:0;list-style:none;counter-reset:s}
+.notes li{counter-increment:s;padding:6px 0 6px 30px;position:relative;font-size:14.5px;line-height:1.38;border-top:1px solid #e4e3e0}
+.notes li::before{content:counter(s);position:absolute;left:0;top:6px;width:20px;height:20px;border-radius:50%;background:var(--c);color:var(--fg,#fff);font-size:11px;font-weight:700;display:grid;place-items:center}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stats div{border-top:4px solid var(--c);padding-top:6px}
+.stats b{display:block;font:600 clamp(22px,2vw,32px)/1.05 Figtree,sans-serif;letter-spacing:-.02em}
+.stats span{font-size:12px;color:#6a6b6f}
+.open{margin-top:14px;display:inline-flex;gap:8px;align-items:center;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:11px 18px;min-height:44px;font-weight:600}
+.open em{font-style:normal;opacity:.6;font-weight:400;font-size:13px}
+
+/* TEAM ROOM */
+.team{width:clamp(900px,108vw,1800px);background:var(--ink);color:var(--panel);padding:clamp(20px,5vh,56px) 6vw 0 var(--gut);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:4vw;align-content:center}
+.team h2{margin:0 0 6px;font-size:clamp(40px,5vw,84px);font-weight:500;line-height:1;color:#fff}
+.team .lede{margin:0 0 18px;color:#a9a7a5;max-width:44ch}
+.roster{list-style:none;margin:0;padding:0}
+.roster button{width:100%;display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:center;padding:10px 0;background:none;border:0;border-top:1px solid #3a3a3a;text-align:left;min-height:58px}
+.roster .av{width:44px;height:44px;border-radius:50%;background:var(--grey);display:grid;place-items:center;font:600 15px Figtree,sans-serif;color:var(--ink)}
+.roster strong{font:500 clamp(18px,1.7vw,26px)/1.1 Figtree,sans-serif;letter-spacing:-.01em}
+.roster small{border:1px solid #6b6967;border-radius:999px;padding:3px 11px;font-size:12px;color:#c5c3c1}
+.roster button[aria-pressed=true] strong{color:#fff}.roster button[aria-pressed=true] .av{background:var(--c)}
+.portrait{aspect-ratio:4/5;max-height:50vh;background:var(--grey);position:relative;overflow:hidden;display:grid;place-items:center}
+.portrait b{font:500 clamp(64px,9vw,150px) Figtree,sans-serif;color:var(--ink);opacity:.85;letter-spacing:-.04em}
+.portrait span{position:absolute;left:12px;top:10px;font-size:12px;color:var(--ink)}
+.feature h3{margin:12px 0 0;font-size:clamp(28px,3vw,48px);font-weight:500;color:#fff;line-height:1.05}
+.feature p{margin:4px 0 0;color:#a9a7a5}
+
+.tcta{align-self:center;max-width:340px}
+.tcta p{margin:0 0 16px;color:#a9a7a5}
+.tbtn{display:inline-flex;gap:12px;align-items:center;background:#fff;color:var(--ink);border:0;border-radius:999px;padding:16px 26px;min-height:52px;font:600 18px Figtree,sans-serif;transition:transform .2s}
+.tbtn:hover{transform:translateY(-2px)}
+.gal{position:fixed;inset:0;z-index:16;background:var(--ink);color:#fff;overflow:auto;overscroll-behavior:contain;display:none}
+.gal.on{display:block}
+.gal-in{max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,56px) max(5vw,16px)}
+.gal-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:24px}
+.gal h2{margin:0;font:500 clamp(34px,4.5vw,64px)/1 Figtree,sans-serif;letter-spacing:-.03em}
+.gal-top p{margin:6px 0 0;color:#a9a7a5}
+.gal-x{background:#fff;color:var(--ink);border:0;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:600}
+.tgal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(160px,22vw,300px);gap:10px}
+.tgal .print{display:block;overflow:hidden;border-radius:4px}
+.tgal img{width:100%;height:100%;object-fit:cover;padding:0;box-shadow:none;transition:transform .5s}
+.tgal .print:hover img{transform:scale(1.04)}
+.tg-a{grid-row:span 2}.tg-b{grid-column:span 2}
+@media (max-width:760px){.tgal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:44vw}}
+/* ME */
+.me{width:clamp(900px,108vw,1700px);background:var(--paper);padding:clamp(20px,5vh,56px) 6vw 0 var(--gut);display:flex;flex-direction:column;justify-content:center}
+.me h2{margin:0;font-size:clamp(38px,5vw,84px);font-weight:500;line-height:1.02;max-width:15ch}
+.me .lede{font-size:clamp(17px,1.45vw,22px);max-width:46ch;margin:16px 0 24px;color:#4a4b4f}
+.qa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4vw;max-width:1100px}
+.qa h3{margin:0 0 4px;font-size:clamp(20px,1.8vw,28px);font-weight:600}
+.qa p{margin:0;font-size:15px;color:#4a4b4f}
+.qa div{border-top:2px solid var(--ink);padding-top:10px}
+
+/* EXIT */
+.exit{width:100vw;background:var(--grey);padding:clamp(18px,6vh,70px) 6vw 0 max(30vw,calc(var(--guyH)*.75 + 8vw));display:flex;flex-direction:column;justify-content:center;gap:18px}
+.exit h2{margin:0;font-size:clamp(46px,7vw,120px);font-weight:500;line-height:1}
+.mail{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mail a{font:600 clamp(20px,2.4vw,36px) Figtree,sans-serif;text-decoration-thickness:2px;text-underline-offset:6px;overflow-wrap:anywhere}
+.mail button,.cvbtn{border:2px solid var(--ink);background:none;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:600}
+.restart{align-self:flex-start;background:var(--paper);border:0;padding:16px 22px;display:flex;flex-direction:column;align-items:flex-start;gap:16px;width:160px;font-weight:500}
+.minis{display:flex;gap:4px}.minis i{width:14px;height:30px;border-radius:7px 7px 2px 2px}
+
+/* THE GUIDE */
+#guy{position:absolute;left:clamp(4px,3vw,56px);bottom:calc(var(--bar) + 4px);height:var(--guyH);width:calc(var(--guyH)*.6545);pointer-events:none;z-index:5}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+#guy.flip #guy::after{content:"";position:absolute;left:14%;right:8%;bottom:-6px;height:14px;border-radius:50%;background:rgba(0,0,0,.16);z-index:-1}
+.bubble{position:absolute;left:8%;bottom:calc(100% + 14px);width:max-content;max-width:min(250px,21vw);background:#fff;border:2px solid var(--ink);border-radius:999px/70%;padding:12px 18px;font:500 14px/1.3 Figtree,sans-serif;opacity:0;transform:translateY(8px) scale(.9);transform-origin:20px 100%;transition:.25s}
+.bubble::after{content:"";position:absolute;left:22px;bottom:-12px;width:16px;height:16px;background:#fff;border:2px solid var(--ink);border-top:0;border-left:0;transform:skewX(30deg) rotate(45deg)}
+.bubble.on{opacity:1;transform:none}
+
+/* MENU */
+.menu{position:absolute;top:0;right:clamp(10px,3vw,48px);z-index:8;background:#fff;width:min(300px,calc(100vw - 20px));padding:16px 20px 12px;border-radius:0 0 14px 14px;box-shadow:0 10px 30px -18px rgba(0,0,0,.4)}
+.menu .row{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:0;padding:6px 0;font:500 19px Figtree,sans-serif;min-height:40px}
+.menu .sub{display:flex;gap:6px;padding:0 0 10px;border-bottom:1px solid #e3e3e3;margin-bottom:6px}
+.dot{width:22px;height:22px;border-radius:50%;border:0;background:var(--c);padding:0}
+.ico{width:26px;height:26px;display:grid;place-items:center;border:1.5px solid var(--ink);border-radius:6px}
+.ico svg{width:14px;height:14px}
+.menu .note{margin:4px 0 0;font-size:12px;color:#8a8b8f}
+.menu.mini{width:auto;padding:12px 18px}
+.menu.mini .full{display:none}
+.menu .where{display:none;background:none;border:0;font:500 18px Figtree,sans-serif;gap:18px;min-height:40px;padding:0}
+.menu.mini .where{display:flex}
+.menu .list{display:none;list-style:none;margin:8px 0 0;padding:0}
+.menu.mini.open .list{display:block}
+.list button{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;padding:7px 0;font-size:15px;min-height:40px}
+.list i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+
+/* TRACKS BAR */
+.bar{position:absolute;left:0;right:0;bottom:0;height:var(--bar);display:flex;z-index:9;background:var(--ink)}
+.bar>span{flex:none;display:grid;place-items:center;padding:0 16px;color:#b5b3b1;font:600 13px Figtree,sans-serif}
+.bar button{flex:1;border:0;background:var(--c);color:var(--fg,#fff);font:600 13px Figtree,sans-serif;position:relative;overflow:hidden;white-space:nowrap;padding:0 6px}
+.bar button::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:calc(var(--p,0)*100%);background:currentColor;opacity:.85}
+.bar button[aria-current=true]{box-shadow:inset 0 0 0 3px #fff}
+.toast{position:absolute;left:50%;top:18px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:10;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1}
+
+/* CASE STUDY */
+.still{display:inline-block;margin-left:8px;font:500 12px Figtree,sans-serif;color:#55565a;border-bottom:1px dashed #8d8b89}
+.case{position:fixed;inset:0;z-index:15;background:var(--paper);overflow:auto;overscroll-behavior:contain;display:none}
+.case.on{display:block}
+.cs-top{background:var(--c);color:var(--fg,#fff);padding:clamp(24px,5vw,64px) max(5vw,16px) clamp(28px,4vw,56px)}
+.cs-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:clamp(20px,4vw,48px)}
+.cs-bar button{background:rgba(255,255,255,.92);color:var(--ink);border:0;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:600}
+.cs-kicker{font:600 14px Figtree,sans-serif;opacity:.85}
+.case h1{margin:8px 0 12px;font:600 clamp(34px,5.2vw,76px)/1.02 Figtree,sans-serif;letter-spacing:-.03em;max-width:18ch;text-wrap:balance}
+.case .lead{margin:0;font-size:clamp(17px,1.5vw,21px);max-width:58ch;opacity:.92}
+.cs-meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:22px;font-size:14px}
+.cs-meta b{display:block;font-size:12px;font-weight:500;opacity:.75}
+.cs-hero{display:block;width:min(100%,1240px);margin:clamp(-8px,-1vw,0px) auto 0;padding:0 max(5vw,16px)}
+.cs-hero img{display:block;max-width:100%;max-height:72vh;width:auto;margin:clamp(24px,3vw,40px) auto 0;box-shadow:0 24px 50px -28px rgba(0,0,0,.5)}
+.cs-body{max-width:1240px;margin:0 auto;padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.cs-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,64px)}
+.case h2{margin:0 0 12px;font:600 clamp(24px,2.4vw,34px)/1.1 Figtree,sans-serif;letter-spacing:-.02em}
+.cs-two p{margin:0;font-size:17px;line-height:1.6;color:#3d3e42}
+.cs-steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.cs-steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:6px 14px;padding:14px 0;border-top:1px solid #dedcd9}
+.cs-steps li::before{content:counter(s);grid-row:span 2;width:30px;height:30px;border-radius:50%;background:var(--c);color:var(--fg,#fff);display:grid;place-items:center;font-weight:700;font-size:13px}
+.cs-steps b{font:600 17px Figtree,sans-serif}.cs-steps span{color:#55565a;font-size:15.5px}
+.cs-results{margin:clamp(32px,5vw,72px) 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.cs-results div{background:#fff;border-top:6px solid var(--c);padding:18px 20px 20px}
+.cs-results strong{display:block;font:600 clamp(34px,3.6vw,56px)/1 Figtree,sans-serif;letter-spacing:-.03em;color:var(--k,var(--ink))}
+.cs-results span{display:block;margin-top:8px;font-size:15px;color:#4a4b4f}
+.cs-stayed{margin:0 0 clamp(32px,5vw,72px);padding:clamp(22px,3vw,40px);background:var(--ink);color:#fff;font:500 clamp(20px,2.2vw,30px)/1.3 Figtree,sans-serif;letter-spacing:-.01em}
+.cs-stayed small{display:block;margin-bottom:10px;font:500 13px Inter,sans-serif;color:#aaa}
+.cs-gal{columns:3 260px;column-gap:16px}
+.cs-gal button{display:block;width:100%;margin:0 0 16px;break-inside:avoid;border:0;padding:0;background:none;text-align:left;cursor:zoom-in}
+.cs-gal img{width:100%;display:block;background:#fff;box-shadow:0 10px 24px -16px rgba(0,0,0,.4)}
+.cs-gal span{display:block;font-size:13px;color:#66676b;margin-top:6px}
+.cs-next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:clamp(32px,5vw,64px);padding-top:20px;border-top:1px solid #dedcd9}
+.cs-next button{background:none;border:2px solid var(--ink);border-radius:999px;padding:12px 20px;min-height:44px;font-weight:600}
+@media (max-width:760px){.cs-two{grid-template-columns:1fr}}
+
+/* LIGHTBOX */
+.lb{position:fixed;inset:0;z-index:25;background:rgba(20,20,20,.88);display:none;place-items:center;padding:4vh 4vw}
+.lb.on{display:grid}
+.lb img{max-width:100%;max-height:84vh;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lb p{color:#ddd;text-align:center;margin:10px 0 0;font-size:14px}
+.lb button{position:absolute;top:14px;right:18px;background:#fff;border:0;border-radius:999px;width:44px;height:44px;font-size:20px}
+
+@media (max-width:760px){
+ :root{--guyH:clamp(130px,24vh,200px);--bar:40px;--gut:7vw}
+ .hero h1{max-width:none;font-size:clamp(54px,17vw,110px)}
+ .hero .intro{top:auto;bottom:calc(var(--guyH) + 40px);left:auto;right:5vw;max-width:22ch;text-align:right}
+ .glyphs{display:none}.thisway{top:auto;bottom:24px}
+ .wall{padding:64px 12vw 0 7vw;align-items:flex-start}
+ .intro-col,.notes{width:78vw}
+ .print img{height:calc(var(--h)*.62)}.print.wide img{width:calc(var(--w)*1.6)}
+ .team{width:200vw;grid-template-columns:1fr 1fr;padding-top:64px}.portrait{max-height:40vh}
+ .me{width:220vw}
+ .exit{padding-bottom:calc(var(--guyH) + 30px)}
+ .bar>span{display:none}.bar button{font-size:10px}
+ .bubble{max-width:58vw;font-size:13px;padding:9px 14px}
+}
+@media (prefers-reduced-motion:reduce){.thisway i{animation:none}.gl,.bubble,.print img{transition:none}}
+</style>
+</head>
+<body>
+<div id="scroller">
+<div class="stage" id="stage">
+ <div class="track" id="track">
+  <section class="room hero" data-stop="hero" data-name="Lobby" data-gesture="wave" data-say="Welcome in! The exhibition is this way →">
+   <h1>James.Ihima</h1>
+   <p class="intro">James Ihima is a Creative Director based in Abuja, this is an exhibition of his works</p>
+   <button class="thisway" data-go="treepz">Exhibition<br>this way <i>→</i></button>
+   <div class="glyphs" aria-hidden="true"><b class="gl" style="background:var(--treepz)"></b><b class="gl" style="background:var(--cms)"></b><b class="gl" style="background:var(--tlt)"></b><b class="gl" style="background:var(--crowdb)"></b><b class="gl" style="background:var(--nurvimo)"></b></div>
+  </section>
+  <!-- brand walls are rendered from BRANDS below -->
+  <section class="room team" data-stop="team" data-name="Team" data-pose="present" data-say="Meet the crew. I don't do this alone." style="--c:#fff">
+   <div>
+    <h2>The back room</h2>
+    <p class="lede">Nobody builds a hundred brands alone. These are the people behind the work at Branded Creative.</p>
+    <ul class="roster" id="roster"></ul>
+   </div>
+   <div class="tcta"><p>Faces behind the work, the keke rides between meetings, and the pizza that fuels it.</p>
+    <button class="tbtn" data-gallery>View team gallery <span>→</span></button></div>
+  </section>
+  <section class="room me" data-stop="me" data-name="Me" data-pose="phone" data-say="Okay fine, a bit about me." data-low="1">
+   <h2>James Ihima is a Brand Identity Designer at heart.</h2>
+   <p class="lede">He does digital marketing and identity design to bring brands into the spotlight and showcase their true potential.</p>
+   <div class="qa">
+    <div><h3>Who dis?</h3><p>A creative director who runs Branded Creative and still opens a design file every single day.</p></div>
+    <div><h3>Why tho?</h3><p>Because most brands look like what they make, not who they are. Strategy first, logo second.</p></div>
+    <div><h3>Any good?</h3><p>Every brand in this hall started with one project and didn’t want to stop. That’s the result he’s proudest of.</p></div>
+   </div>
+  </section>
+  <section class="room exit" data-stop="exit" data-name="Exit" data-gesture="wave" data-say="Thank you for visiting, see you soon~">
+   <h2>Let's build the next one.</h2>
+   <div class="mail"><a href="mailto:jamexamuel19@gmail.com">jamexamuel19@gmail.com</a><button id="copy">Copy</button><button class="cvbtn" data-cv>Download resume ⤓</button></div>
+   <button class="restart" data-go="hero"><span class="minis"><i style="background:var(--treepz)"></i><i style="background:var(--cms)"></i><i style="background:var(--tlt)"></i><i style="background:var(--crowdb)"></i><i style="background:var(--nurvimo)"></i></span>Back to beginning.</button>
+  </section>
+ </div>
+
+ <div id="guy" aria-hidden="true"><canvas id="cv"></canvas><div class="bubble" id="bubble"></div></div>
+
+ <nav class="menu" id="menu" aria-label="Exhibition">
+  <div class="full">
+   <button class="row" data-go="treepz">Works <span>→</span></button>
+   <div class="sub" id="dots"></div>
+   <button class="row" data-go="me">Me <span>→</span></button>
+   <div class="sub">
+    <a class="ico" href="mailto:jamexamuel19@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+    <a class="ico" href="https://www.linkedin.com/in/james-ihima-450597272" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 9h3v10H5zM6.5 4a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4zM10 9h3v1.5c.5-.9 1.6-1.7 3.2-1.7 3 0 3.8 1.9 3.8 4.6V19h-3v-5c0-1.3-.3-2.3-1.6-2.3-1.4 0-2.4.9-2.4 2.4V19h-3z"/></svg></a>
+    <a class="ico" href="https://www.instagram.com/james.ihima" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/></svg></a>
+   </div>
+   <button class="row" data-cv>Download Resume <span>⤓</span></button>
+   <p class="note">Every brand here started with one project and kept going.</p>
+  </div>
+  <button class="where" id="where" aria-expanded="false">Where <span>?</span></button>
+  <ul class="list" id="list"></ul>
+ </nav>
+
+ <div class="bar" id="bar"><span>Tracks:</span></div>
+ <div class="toast" id="toast"></div>
+</div>
+</div>
+<div class="gal" id="gal" role="dialog" aria-modal="true" aria-label="Team gallery">
+ <div class="gal-in"><div class="gal-top"><div><h2>The back room</h2><p>Team gallery · Branded Creative</p></div><button class="gal-x" data-galclose>Close ✕</button></div>
+  <div class="tgal">
+    <button class="print tg-a" data-src="work/team-group.webp" data-cap="The Branded Creative crew"><img src="work/team-group.webp" alt="The team together"></button>
+    <button class="print tg-b" data-src="work/team-keke.webp" data-cap="On the road"><img src="work/team-keke.webp" alt="The team in a keke"></button>
+    <button class="print" data-src="work/team-1.webp" data-cap="Behind the scenes"><img src="work/team-1.webp" alt="Team member smiling"></button>
+    <button class="print" data-src="work/team-2.webp" data-cap="Behind the scenes"><img src="work/team-2.webp" alt="Team member smiling"></button>
+    <button class="print" data-src="work/team-3.webp" data-cap="Behind the scenes"><img src="work/team-3.webp" alt="Team member at a table"></button>
+    <button class="print" data-src="work/team-4.webp" data-cap="Behind the scenes"><img src="work/team-4.webp" alt="Team member seated"></button>
+    <button class="print tg-b" data-src="work/team-keke2.webp" data-cap="Keke rides between meetings"><img src="work/team-keke2.webp" alt="Two team members in a keke"></button>
+    <button class="print" data-src="work/team-pizza.webp" data-cap="Fuel"><img src="work/team-pizza.webp" alt="Pizza on the table"></button>
+   </div>
+ </div></div>
+<div class="case" id="case" role="dialog" aria-modal="true" aria-label="Case study"></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Artwork"><div><img id="lbimg" alt=""><p id="lbcap"></p></div><button id="lbx" aria-label="Close">✕</button></div>
+
+<script>
+{
+const BRANDS=[
+ {id:'treepz',name:'Treepz',c:'var(--treepz)',fg:'#212121',k:'#a66f00',track:'Mobility',year:'2024 — now',role:'Brand identity & marketing lead',
+  title:'Making a mobility startup look like one company, everywhere',line:'Brand assets, campaigns, product branding and the website for a ground-transport platform moving people across four continents.',
+  brief:'Treepz was launching products and talking to riders, operators and investors at once. The brand had to hold together in all of it.',
+  did:['A full system of brand assets','Campaigns, including “Treepz turns 5”','Branded products, including TMO X','A record 82 assets in one month','The new Treepz website'],
+  stats:[['Millions','of impressions'],['30%+','online engagement'],['82','assets in one month']],tags:['Brand identity','Campaigns','Web'],
+  prints:[['tz-site-hero.webp','The new Treepz website',0,'min(44vw,620px)'],['tz-milestone.webp','“Treepz turns 5” milestone post',36],['tz-social.webp','Social design series',30]],
+  gesture:'',say:'This one got the whole city moving. Well… the branding did.',
+  case:{challenge:'Treepz moves people: buses, campus shuttles, school runs and park operations across 25 cities. It was growing fast and launching new products, and every rider, operator and investor was meeting a slightly different version of the brand.',
+   steps:[['Strengthened the brand identity','Built a consistent system of brand assets, illustrations, templates, reports and pitch materials so every touchpoint looks like one company.'],['Ran the campaigns','Milestone and product campaigns across social, including the “Treepz turns 5” series.'],['Branded the products','Named and branded new products in the Treepz family, including TMO X.'],['Scaled the output','Pushed production to a record high of 82 brand assets in a single month without losing consistency.'],['Designed the website','A new site that explains the whole platform, from the park gate to the back office.']],
+   results:[['Millions','of impressions across campaigns'],['30%+','engagement online'],['82','brand assets in one month, a record high'],['Multiple','products branded, including TMO X']],
+   stayed:'Treepz started with brand assets. Because the numbers kept moving, the work grew into campaigns, products and the website, and it hasn’t stopped.',
+   gallery:[['tz-site-hero.webp','Website: hero'],['tz-site-products.webp','Website: one platform, six products'],['tz-site-globe.webp','Website: one engine, four continents'],['tz-milestone.webp','“Treepz turns 5” campaign'],['tz-social.webp','Social design series'],['tz-skyline.webp','Landing page illustration']]}},
+ {id:'cms',name:'CMS T&M',c:'var(--cms)',k:'#00824a',track:'Transport',year:'2025 — now',role:'Brand identity & product branding',
+  title:'The branding behind 3,500 daily riders',line:'The CMS T&M logo and website, and the TMO products: TMO Logistics, TMO Rider and TMO Driver.',
+  brief:'A Lagos transport operator with 58 years on the Lekki–Ajah corridor was going digital, and needed products riders and drivers would trust on day one.',
+  did:['The CMS T&M logo','The CMS T&M website','TMO Logistics, TMO Rider and TMO Driver','Rider and driver onboarding campaigns'],
+  stats:[['3,500','daily riders onboarded'],['80%','sign-up rate']],tags:['Identity','Product branding','Web'],
+  prints:[['cms-logo.webp','CMS T&M logo',0,'min(34vw,460px)'],['cms-site.webp','cmstaxiandmotor.com',0,'min(44vw,600px)'],['tmo-logo.webp','TMO Logistics wordmark',0,'min(30vw,400px)']],
+  gesture:'',say:'3,500 riders a day. This is the one I’m proudest of.',
+  case:{challenge:'CMS T&M has run one of Lagos’s busiest routes for 58 years. Moving that legacy into apps, cards and dashboards meant riders and drivers had to recognise and trust a brand they had never seen on a screen.',
+   steps:[['Designed the CMS T&M logo','A bold wordmark and bus mark that works on a bus door, an app icon and a billboard.'],['Built the website','cmstaxiandmotor.com: the TMO platform, fleet management, routes and leadership in one place.'],['Branded the TMO products','TMO Logistics, TMO Rider and TMO Driver, one family with one look.'],['Launched onboarding','Image-led campaigns that turned riders and drivers into sign-ups.']],
+   results:[['3,500','riders onboarded every day'],['80%','sign-up rate'],['3','TMO products branded'],['1','new website live']],
+   stayed:'What James is most proud of: being the branding behind products that now onboard 3,500 riders every day. CMS T&M keeps building with him.',
+   gallery:[['cms-logo.webp','CMS T&M logo'],['cms-site.webp','Website: cmstaxiandmotor.com'],['tmo-logo.webp','TMO Logistics wordmark']]}},
+ {id:'tlt',name:'The Light Tutors',c:'var(--tlt)',k:'#c85600',track:'Education',year:'2025 — now',role:'Rebrand, content & campaigns',
+  title:'A rebrand and a million engagements in two months',line:'A major 2025 rebrand, Instagram campaigns that took off, and a career fair that filled the room.',
+  brief:'An online tutoring company needed a brand as modern as the way it teaches, and a feed parents and students actually engage with.',
+  did:['A major rebrand in 2025','Instagram growth campaign','On-brand videos and carousels','HireGround Kwara Career Fair (CSR)'],
+  stats:[['1M','engagement in 2 months'],['1,000+','career fair sign-ups'],['3,000+','active followers']],tags:['Rebrand','Campaigns','CSR'],
+  prints:[['hg26-flex.webp','HireGround Kwara Career Fair 2026, 20 by 8 ft flex',0,'min(48vw,660px)'],['tlt-nature.webp','“Nature of Education” carousel',34],['hg26-ready.webp','HireGround 2026: “We are ready”',40]],
+  gesture:'',say:'A million engagements in two months. My mum still asks what I do.',
+  case:{challenge:'The Light Tutors teaches online and personally, but its brand and social presence didn’t show that. Parents had to feel the difference before they ever booked a lesson.',
+   steps:[['Rebranded the company','A major 2025 rebrand: logo, colour system and templates built around the light-bulb mark and a confident orange.'],['Ran the Instagram campaign','Carousels and videos with one voice, built to be shared.'],['Kept every asset on brand','A steady stream of carousels and video that all look like The Light Tutors.'],['Pushed the CSR programme','Used the same digital marketing playbook to fill the HireGround Kwara Career Fair.']],
+   results:[['1M','traction and engagement on Instagram in the first 2 months'],['1,000+','registrations and attendance at the last HireGround Career Fair'],['3,000+','active followers across platforms']],
+   stayed:'Two months in, the numbers spoke for themselves. The rebrand grew into campaigns, events and a content partnership that is still going.',
+   gallery:[['hg26-flex.webp','HireGround Kwara Career Fair 2026: speaker flex, 20 by 8 ft'],['tlt-logo.webp','2025 rebrand: primary logo'],['tlt-nature.webp','“Nature of Education” carousel'],['tlt-expert.webp','“Words from an expert” carousel'],['hg26-banner.webp','HireGround 2026: stage banner, 10 by 14 ft'],['hg26-ready.webp','HireGround 2026: “We are ready”']]}},
+ {id:'crowdb',name:'CrowdB',c:'var(--crowdb)',k:'var(--crowdb)',track:'Real estate',year:'2025 — now',role:'Creative & brand design',
+  title:'Design that helped raise ₦400M for one property',line:'Launch-to-close campaign creative for Project Marigold, plus event kit and branded merchandise for a real-estate crowd-investment platform.',
+  brief:'Investing is a trust decision. CrowdB needed creative that made fractional property feel credible and within reach.',
+  did:['Project Marigold campaign, launch to close','Investor reward announcements','Roll-up banners and event kit','Branded merchandise: power banks, totes, shirts'],
+  stats:[['₦400M','raised for Project Marigold'],['100%','subscribed']],tags:['Campaigns','Brand','Merch'],
+  prints:[['cb-closed.webp','Project Marigold: closed, ₦400M raised',44],['cb-closing.webp','“Closing fast” urgency post',38],['cb-powerbank.webp','Branded power banks',32]],
+  gesture:'',say:'₦400M of property. Snacks are on CrowdB.',
+  case:{challenge:'CrowdB lets people own real estate one asset at a time. To sell property, every post, banner and giveaway had to look as solid as the buildings behind it.',
+   steps:[['Ran Project Marigold, launch to close','Every stage of the raise had its own creative: the offer, the “closing fast” countdown at 94% subscribed, and the ₦400M “closed” announcement.'],['Rewarded the investors','Announcements like the extra 10% capital-gains reward, so investors saw the brand keep its promises.'],['Designed the event kit','Roll-up banners and print for in-person sales.'],['Branded the merchandise','Power banks, totes and shirts that carry the brand into people’s hands.']],
+   results:[['₦400M','raised for Project Marigold'],['100%','subscribed'],['Months','from launch to close']],
+   stayed:'Creative that sells keeps getting asked back. CrowdB still works with James.',
+   gallery:[['cb-closed.webp','Project Marigold: closed, ₦400M raised'],['cb-closing.webp','“Closing fast” at 94% subscribed'],['cb-congrats.webp','Investor reward: extra 10% capital gains'],['cb-powerbank.webp','Branded power banks'],['cb-tote.webp','Tote bag with QR'],['cb-rollup.webp','Roll-up banner']]}},
+ {id:'nurvimo',name:'Nurvimó',c:'var(--nurvimo)',k:'#1167d8',track:'Expert marketplace',year:'2026 — now',role:'Social media manager',
+  title:'Two weeks to put a new marketplace on the map',line:'Social strategy, The Expert Hour campaign, reports and 14 digital assets for a North American expert marketplace.',
+  brief:'A new marketplace with a strong idea and a quiet feed needed a voice, a calendar and a reason for people to show up.',
+  did:['Content strategy for two audiences','The Expert Hour webinar campaign','Campaign strategy report and webinar playbook','14 digital assets','LinkedIn stories and founder reels'],
+  stats:[['9.1k','LinkedIn page appearances'],['9.6k','page impressions'],['10k','Instagram reach']],tags:['Social strategy','Campaign','Reports'],
+  prints:[['nv-main.webp','The Expert Hour',44],['nv-franklin.webp','Founder story series',38],['nv-savedate.webp','Save the date',38],['nv-host.webp','Host feature',38]],
+  gesture:'wave',say:'Newest exhibit. Two weeks in and the numbers are already moving.',
+  case:{challenge:'Nurvimó connects people with experts who have done it before. At launch it had the idea and the experts, but no audience and no way to bring them together.',
+   steps:[['Set the content strategy','Separate tracks for explorers and experts, so each audience hears the message meant for it.'],['Ran The Expert Hour campaign','Save the date, countdown series, host and speaker features and an application form.'],['Designed the reports','A campaign strategy report and a webinar playbook that the founders could approve at a glance.'],['Built 14 digital assets','Lead-magnet tools and paid kits, from “The 5 That Matter” to the first-year owner’s playbook.'],['Told founder stories','LinkedIn story posts and reels about founders like Benjamin Franklin.']],
+   results:[['9.1k','LinkedIn page appearances'],['9.6k','LinkedIn page impressions'],['10k','Instagram reach'],['14','digital assets'],['2 weeks','from first post to these numbers']],
+   stayed:'Two weeks in, Nurvimó handed over the whole content strategy. That’s how every brand in this hall started: one project, then they didn’t want to stop.',
+   gallery:[['nv-main.webp','The Expert Hour key visual'],['nv-savedate.webp','Save the date'],['nv-countdown.webp','Countdown series'],['nv-host.webp','Host feature'],['nv-romel.webp','Host bio'],['nv-franklin.webp','Founder story: Benjamin Franklin'],['nv-ads-audience.webp','Strategy report: four audiences'],['nv-leadmagnet.webp','Digital asset: The 5 That Matter']]}}];
+const TEAM=[['Samuel Akindele','Designer','var(--treepz)'],['Pelumi Igbinlade','Ad expert','var(--tlt)'],['James Ihima','Copywriting & strategy','var(--nurvimo)'],['Blessing Rowland','Video','#2ecc8b'],['Erioluwa Oladeji','Operations','#c9a4ff']];
+const $=s=>document.querySelector(s), track=$('#track'), scroller=$('#scroller');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* render walls */
+const walls=BRANDS.map((b,i)=>`<section class="room wall" data-stop="${b.id}" data-name="${b.name}" data-gesture="${b.gesture||''}" data-say="${b.say}" style="--c:${b.c};--fg:${b.fg||'#fff'};--k:${b.k}">
+ <div class="intro-col"><span class="tag"><b>Room ${i+1}</b>${b.name}</span><span class="still">Still working together</span>
+  <h2>${b.title}</h2><p>${b.line}</p><div class="pills">${b.tags.map(t=>`<span>${t}</span>`).join('')}</div>
+  <dl class="meta"><dt>Sector</dt><dd>${b.track}</dd><dt>Year</dt><dd>${b.year}</dd><dt>Role</dt><dd>${b.role}</dd></dl>
+  <p class="brief">${b.brief}</p></div>
+ <div class="hang">${b.prints.map(p=>`<button class="print${p[2]?'':' wide'}" data-src="work/${p[0]}" data-cap="${p[1]}" style="${p[2]?`--h:${p[2]}vh`:`--w:${p[3]}`}"><img src="work/${p[0]}" alt="${p[1]}"><span>${p[1]}</span></button>`).join('')}</div>
+ <aside class="notes"><h3>What I did</h3><ol>${b.did.map(d=>`<li>${d}</li>`).join('')}</ol>
+  <h3>Results</h3><div class="stats">${b.stats.map(s=>`<div${s[0].length>5?' style="grid-column:span 2"':''}><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
+  <button class="open" data-case="${b.id}">Read the case study →</button></aside></section>`).join('');
+$('.hero').insertAdjacentHTML('afterend',walls);
+$('#dots').innerHTML=BRANDS.map(b=>`<button class="dot" style="--c:${b.c}" data-go="${b.id}" aria-label="${b.name}" title="${b.name}"></button>`).join('');
+const rooms=[...document.querySelectorAll('[data-stop]')];
+$('#list').innerHTML=rooms.map(r=>`<li><button data-go="${r.dataset.stop}"><i style="--c:${r.style.getPropertyValue('--c')||'var(--ink)'}"></i>${r.dataset.name}</button></li>`).join('');
+const barRooms=rooms.filter(r=>r.dataset.stop!=='hero'&&r.dataset.stop!=='exit');
+$('#bar').insertAdjacentHTML('beforeend',barRooms.map(r=>{const id=r.dataset.stop,c=id==='team'?'#3a3a3a':id==='me'?'#6f6c6a':r.style.getPropertyValue('--c');return `<button style="--c:${c};--fg:${id==='treepz'?'#212121':'#fff'}" data-go="${id}">${r.dataset.name}</button>`}).join(''));
+$('#roster').innerHTML=TEAM.map((t,i)=>`<li><button style="--c:${t[2]}" data-t="${i}" aria-pressed="${i===0}"><span class="av">${t[0].split(' ').map(w=>w[0]).join('')}</span><strong>${t[0]}</strong><small>${t[1]}</small></button></li>`).join('');
+const pickTeam=i=>{document.querySelectorAll('#roster button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==i))};
+pickTeam(0);
+$('#roster').addEventListener('pointerover',e=>{const b=e.target.closest('button');if(b)pickTeam(+b.dataset.t)});
+$('#roster').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickTeam(+b.dataset.t)});
+
+/* layout */
+let stops=[],maxT=0;
+function layout(){
+ maxT=Math.max(0,track.scrollWidth-innerWidth);
+ scroller.style.height=(maxT+innerHeight)+'px';
+ stops=rooms.map(r=>({id:r.dataset.stop,el:r,t:Math.min(r.offsetLeft,maxT),w:r.offsetWidth}));
+}
+const rl=new ResizeObserver(layout);rooms.forEach(r=>rl.observe(r));document.querySelectorAll('.print img').forEach(i=>i.addEventListener('load',layout));addEventListener('resize',layout);layout();
+const go=id=>{const s=stops.find(s=>s.id===id);if(s)scrollTo({top:s.t,behavior:reduce?'auto':'smooth'});$('#menu').classList.remove('open')};
+
+/* resume download */
+let dl=null;
+(async()=>{try{if(window.claude&&claude.use)dl=await claude.use('downloads')}catch(_){}})();
+async function getCV(){
+ try{
+  if(dl){const blob=await (await fetch('James_Samuel_CV.pdf')).blob();await dl.save({filename:'James_Samuel_CV.pdf',data:blob});toast('Resume saved');return}
+ }catch(e){if(e&&e.code==='declined')return;}
+ const a=document.createElement('a');a.href='James_Samuel_CV.pdf';a.download='James_Samuel_CV.pdf';a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+}
+
+/* case studies (#case-<brand>) */
+const caseEl=$('#case');let caseFrom=null;
+function openCase(id){
+ const i=BRANDS.findIndex(b=>b.id===id);if(i<0)return closeCase(true);
+ const b=BRANDS[i],c=b.case,prev=BRANDS[(i+BRANDS.length-1)%BRANDS.length],next=BRANDS[(i+1)%BRANDS.length];
+ caseEl.style.cssText=`--c:${b.c};--fg:${b.fg||'#fff'};--k:${b.k}`;
+ caseEl.innerHTML=`<header class="cs-top"><div class="cs-bar"><span class="cs-kicker">Case study · ${b.name}</span><button data-close>← Back to the hall</button></div>
+  <h1>${b.title}</h1><p class="lead">${b.line}</p>
+  <div class="cs-meta"><div><b>Sector</b>${b.track}</div><div><b>Years</b>${b.year}</div><div><b>Role</b>${b.role}</div><div><b>Status</b>Still working together</div></div></header>
+ <figure class="cs-hero"><img src="work/${c.gallery[0][0]}" alt="${c.gallery[0][1]}"></figure>
+ <div class="cs-body">
+  <div class="cs-two"><div><h2>Where they were</h2><p>${c.challenge}</p></div>
+   <div><h2>What we did</h2><ol class="cs-steps">${c.steps.map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ol></div></div>
+  <div class="cs-results">${c.results.map(r=>`<div><strong>${r[0]}</strong><span>${r[1]}</span></div>`).join('')}</div>
+  <p class="cs-stayed"><small>Why they stayed</small>${c.stayed}</p>
+  <h2>The work</h2>
+  <div class="cs-gal">${c.gallery.map(g=>`<button class="print" data-src="work/${g[0]}" data-cap="${g[1]}"><img src="work/${g[0]}" alt="${g[1]}" loading="lazy"><span>${g[1]}</span></button>`).join('')}</div>
+  <div class="cs-next"><button data-case="${prev.id}">← ${prev.name}</button><button data-close>Back to the hall</button><button data-case="${next.id}">${next.name} →</button></div>
+ </div>`;
+ caseEl.classList.add('on');caseEl.scrollTop=0;document.documentElement.style.overflow='hidden';
+ caseFrom=caseFrom||document.activeElement;caseEl.querySelector('[data-close]').focus({preventScroll:true});
+}
+function closeCase(silent){
+ caseEl.classList.remove('on');document.documentElement.style.overflow='';
+ if(!silent&&location.hash.startsWith('#case-'))history.replaceState(null,'',location.pathname+location.search);
+ if(caseFrom&&caseFrom.focus)caseFrom.focus({preventScroll:true});caseFrom=null;
+}
+function route(){const h=location.hash.slice(1);if(h.startsWith('case-'))openCase(h.slice(5));else if(caseEl.classList.contains('on'))closeCase(true)}
+addEventListener('hashchange',route);route();
+
+const galEl=$('#gal');
+function closeGal(){galEl.classList.remove('on');document.documentElement.style.overflow='';const t=document.querySelector('[data-gallery]');t&&t.focus({preventScroll:true})}
+
+/* lightbox */
+const lb=$('#lb');
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g)go(g.dataset.go);
+ const cb=e.target.closest('[data-case]');if(cb){location.hash='case-'+cb.dataset.case}
+ if(e.target.closest('[data-close]'))closeCase();
+ if(e.target.closest('[data-gallery]')){galEl.classList.add('on');document.documentElement.style.overflow='hidden';galEl.querySelector('[data-galclose]').focus({preventScroll:true})}
+ if(e.target.closest('[data-galclose]'))closeGal();
+ if(e.target.closest('[data-cv]'))getCV();
+ const p=e.target.closest('.print');if(p){$('#lbimg').src=p.dataset.src;$('#lbimg').alt=p.dataset.cap;$('#lbcap').textContent=p.dataset.cap;lb.classList.add('on');$('#lbx').focus()}
+ if(e.target===lb||e.target.closest('#lbx'))lb.classList.remove('on');
+});
+$('#where').onclick=()=>{const m=$('#menu');m.classList.toggle('open');$('#where').setAttribute('aria-expanded',m.classList.contains('open'))};
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText('jamexamuel19@gmail.com');toast('Email copied')}catch(_){toast('jamexamuel19@gmail.com')}};
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1900)}
+addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if(lb.classList.contains('on'))lb.classList.remove('on');else if(galEl.classList.contains('on'))closeGal();else if(caseEl.classList.contains('on'))closeCase();return}
+ if(caseEl.classList.contains('on')||galEl.classList.contains('on'))return;
+ if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();
+ const i=stops.findIndex(s=>s.id===cur.id);const n=stops[Math.max(0,Math.min(stops.length-1,i+(e.key==='ArrowRight'?1:-1)))];go(n.id)});
+
+/* the guide: one continuous performance cut from James's video */
+const guy=$('#guy'),cv=$('#cv'),ctx=cv.getContext('2d'),bubble=$('#bubble'),barBtns=[...document.querySelectorAll('#bar button')],menu=$('#menu');
+const FW=288,FH=440,COLS=10;
+const SEG={idle:57,start:38,walk:32,stop:47,wave:45};
+const IMG={};let ready=0;
+for(const k in SEG){const i=new Image();i.onload=()=>{ready++;if(k==='idle')draw()};i.src='anim/'+k+'.webp';IMG[k]=i}
+const EXIT=21;          // walk-loop frame that flows straight into the stop clip
+const TURN_AT=14;       // stop-clip frame where he stops stepping and starts turning
+let seg='idle',f=0,pp=1,flip=false,played='',x=scrollY,lastMove=-1e9,last=performance.now(),cur={id:'hero'},snapped=false,bubbleKey='';
+function size(){const r=guy.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d)}
+new ResizeObserver(size).observe(guy);size();
+function draw(){
+ const img=IMG[seg];if(!img||!img.complete||!img.naturalWidth)return;
+ const n=SEG[seg],i=Math.max(0,Math.min(n-1,Math.floor(f)));
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
+ if(flip){ctx.translate(cv.width,0);ctx.scale(-1,1)}
+ ctx.drawImage(img,(i%COLS)*FW,Math.floor(i/COLS)*FH,FW,FH,0,0,cv.width,cv.height);
+}
+function go2(s){seg=s;f=0;pp=1}
+function speak(text){const k=text||'';if(k===bubbleKey)return;bubbleKey=k;bubble.classList.remove('on');if(k){bubble.textContent=k;requestAnimationFrame(()=>bubble.classList.add('on'))}}
+function tick(now){
+ const dt=Math.min(64,now-last);last=now;
+ const target=scrollY,d=target-x;
+ x=reduce?target:x+d*(1-Math.pow(.88,dt/16.7)); if(Math.abs(target-x)<.3)x=target;
+ track.style.transform=`translate3d(${-x}px,0,0)`;
+ const v=Math.abs(d);
+ if(v>3)lastMove=now;
+ const moving=now-lastMove<120;
+ let best=stops[0];for(const s of stops)if(x>=s.t-innerWidth*.3)best=s;
+ if(best!==cur){cur=best;played=''}
+ const inRoom=x>=best.t-innerWidth*.3&&x<=best.t+Math.max(0,best.w-innerWidth*.55);
+ const step=dt/1000*24;
+ if(reduce){seg='idle';f=0}
+ else if(moving){
+  if(v>1)flip=d<0;
+  if(seg==='stop'&&f<TURN_AT){seg='walk';f=(EXIT+1+f)%SEG.walk}      // still mid-step: just keep walking
+  else if(seg==='idle'||seg==='wave'||seg==='stop')go2('start');
+  if(seg==='start'){f+=step;if(f>=SEG.start)go2('walk')}
+  else if(seg==='walk'){f=(f+step*Math.min(1.45,Math.max(.75,v/110)))%SEG.walk}
+ }else{
+  if(seg==='start'){f+=step;if(f>=SEG.start)go2('walk')}
+  else if(seg==='walk'){const k=(Math.floor(f)-(EXIT+1)+SEG.walk)%SEG.walk;   // stop clip opens with the same steps as walk frames 22..35
+   if(k<TURN_AT){seg='stop';f=k}else f=(f+step*1.7)%SEG.walk}
+  else if(seg==='stop'){f+=step*(f<TURN_AT?1.6:1);if(f>=SEG.stop){const g=best.el.dataset.gesture;if(inRoom&&g&&SEG[g]&&played!==best.id){played=best.id;go2(g)}else go2('idle')}}
+  else if(seg==='idle'){f+=step*pp;if(f>=SEG.idle-1){f=SEG.idle-1;pp=-1}else if(f<=0){f=0;pp=1}}
+  else if(SEG[seg]){f+=step;if(f>=SEG[seg])go2('idle')}
+ }
+ draw();
+ speak(!moving&&(seg==='idle'||SEG[seg]&&seg!=='walk'&&seg!=='start'&&seg!=='stop')&&inRoom?best.el.dataset.say:'');
+ menu.classList.toggle('mini',x>innerWidth*.35||innerWidth<760);
+ for(const b of barBtns){const s=stops.find(s=>s.id===b.dataset.go);const p=Math.max(0,Math.min(1,(x-s.t+innerWidth*.5)/s.w));b.style.setProperty('--p',p);b.setAttribute('aria-current',best.id===s.id)}
+ requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
